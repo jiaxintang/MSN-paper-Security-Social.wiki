@@ -1,0 +1,240 @@
+# Welcome to the MSN-paper-Security/Social wiki!
+
+## 例：2020-10-30
+
+### I know you’ll be back: Interpretable new user clustering and churn prediction on a mobile social application. 
+#### Carl Yang, Xiaolin Shi, Jie Luo, and Jiawei Han. In Proc. of KDD 2018
+
+* 用户聚类对于user churn prediction的帮助
+* ClusChurn，两阶段框架      
+   - 首先进行用户聚类，且对于聚类的用户类型的解释也十分合理
+   - 基于用户聚类的Parallel sub-LSTM模型
+* 构建sub-LSTM对于提升性能有很大的提升（基于我们的数据可以提高10%）
+* 文章的写作很具有逻辑，每一个challenge都有一个对应的解决方法或者对应点。
+
+## 2020-11-08
+
+### ML-Leaks: Model and Data Independent Membership Inference Attacks and Defenses on Machine Learning Models
+#### Ahmed Salem, Yang Zhang, Mathias Humbert, Pascal Berrang, Mario Fritz, Michael Backes, in Proc. of NDSS 2019
+
+* 研究machine learning模型中的membership inference攻击与防御问题
+* membership inference：成员推理，在本文中的应用场景是给定训练模型，判断某条数据是否属于该模型的训练集
+* 本文主要基于shokiri等学者的工作[Membership Inference Attacks Against Machine Learning Models, in Proceedings of the 2017 IEEE Symposium on Security and Privacy (S&P)]，对他们提出的模型进行了简化和优化：
+   - 攻击模型1: 简化shadow model与attack model的个数
+   - 攻击模型2: 简化对于数据集的要求：target model与shadow model训练时数据集分布可不相同
+   - 攻击模型3: 去掉shadow model与attack model的训练，直接用不同数据集在target model上的输出向量进行聚类（无监督分类）
+* 设计了防御模型抵御该攻击，主要思想是减少target model的overfitting程度
+* 本文的实验非常丰富，结果在某些数据集上表现较好，但总体来说，attack model的表现完全依托于target model训练时的overfitting程度
+
+
+## 2020-11-15
+
+### DETERRENT: Knowledge Guided Graph Attention Network for Detecting Healthcare Misinformation
+#### Limeng Cui, Haeseung Seo, Maryam Tabar, Fenglong Ma, Suhang Wang, and Dongwon Lee. In Proc. of KDD 2020
+
+* 通过图注意力网络将医疗知识图谱中的信息引入到 healthcare misinformation detection中，提出了方法名为DETERRENT
+* healthcare misinformation detection问题定义: 给定healthcare article set和对应的正确与否的label，以medical knowledge graph作为辅助信息，学习预测article是否为假的函数，需要高准确性和可解释性。
+* DETERRENT：
+  - Information Propagation Net：将medical knowledge graph和article-entity bipartite graph看成统一的关系图，利用R-GCN+attention学习article embedding，其中negative relations的影响通过BPR loss来减小。
+  - Knowledge Guided Embedding Layers：用BiGRU对article进行编码，在attention阶段加入了上步学习到的article embedding。
+  - Model Prediction：article vector通过softmax layer得到虚假的概率。
+* 实验利用medical knowledge graph-KnowLife和爬取的Diabetes和Cancer文章数据集，证明了方法引入知识图谱的信息和利用attention能提高准确度和可解释性。
+
+
+## 2020-11-22
+
+### Are anonymity-seekers just like everybody else? An analysis of contributions to Wikipedia from Tor 
+#### Chau Tran, Kaylea Champion, Andrea Forte, Benjamin Mako Hill, Rachel Greenstadt. In Proc. of S&P 2020
+
+* 研究Wikipedia中Tor用户的贡献（编辑页面）特点，与其他三类用户（未登陆用户、首次注册登陆用户、登陆用户）进行对比。
+* Wikipedia禁止Tor用户对页面进行编辑，但作者发现其禁止策略存在漏洞，并收集了从2007年至2018年期间所有Tor用户的编辑，评价其编辑质量，评价指标为：（1）被回滚率；（2）回滚行为次数；（3）persistent token revisions （PTRs）；（4）人工标注。
+* Wikipedia提供了机器学习工具ORES评价编辑质量，作者通过与人工标注的结果的对比发现该工具的评价结果不太准确。
+* 其他重要结论：
+  - Wikipedia2013年之前的禁止策略漏洞较大，逃过拦截的Tor用户编辑较多；2013后禁止策略较严格。
+  - Tor用户倾向于对有争议的话题进行编辑（如：政治、宗教等）。
+  - Tor用户由于无固定IP地址可能会破坏Wikipedia的3RR政策，参与“edit wars”，反复回滚编辑。
+* 论文中的对比分析非常详细，提出的文档量化评价策略可被参考，例如PTR；当数据集质量不高时，可以学习论文的处理方法，选择其中质量较高的部分进行重点分析，其他部分简单分析一下是否符合重要结论。
+* 论文中人工标注的部分对采样数量等进行了统计学的计算，具有较强的科学合理性。
+
+
+## 2020-11-29
+
+### Curb-GAN: Conditional Urban Traffic Estimation through Spatio-Temporal Generative Adversarial Networks
+#### Yingxue Zhang, Yanhua Li, Xun Zhou, Xiangnan Kong, and Jun Luo. KDD, 2020
+
+* 论文提出了一个城市交通预测模型，模型输入为预期的demand，输出为预测的交通分布。
+* 模型主要的挑战是：
+  - travel demand会极大地影响交通分布
+  - 交通网络需要考虑空间自关联，某地的交通状况很可能会影响周边的交通
+  - 交通网络需要考虑时间自关联，某地的交通状况很可能受该地先前交通情况的影响
+* 模型的解决方法：
+  - 使用conditional GAN，将demand视为条件，输入到模型中
+  - 使用Dynamic Convolutional Layer处理空间信息（其中的traffic correlation矩阵可以过滤出形状大小不一的区域）
+  - 使用Self-Attention Mechanism处理时间信息（使用Multi-head Self-Attention处理数据，可以获得更多的有效信息）
+* 论文使用GAN来训练模型，分辨器将生成器的输出与真实值作比较，生成器不断修改参数使输出与真实值接近，从而达到输入预期demand输出的预计distribution与未来的真实值接近的效果。
+* 为了使模型结果更准确，模型输入时引入了noise，模型中添加了batch norm、add&norm的步骤。
+
+
+## 2020-12-06
+### Automatic Uncovering of Hidden Behaviors From Input Validation in Mobile Apps
+#### Qingchuan Zhao, Chaoshun Zuo, Brendan Dolan-Gavitt, Giancarlo Pellegrino, Zhiqiang Lin. In Proc. of S&P 2020
+
+* 论文主要研究在安卓app中存在的基于输入验证的隐藏行为发现问题，提出分析工具INPUTSCOPE
+* INPUTSCOPE:
+  - Input Validation Detection：使用静态污点分析的FlowDroid工具，以Java的输入与字符串比对API作为source和sink。
+  - Compared Content Resolution：使用静态反向切片判断用于与输入比对的字符串的生成方式，使用LeakScope工具进行字符串值的分析。
+  - Comparison Context Recovery：将发现的输入验证过程按照用户输入在一个方法中被验证的次数（1 or 多）和验证可能取用的结果分支数（2 or 多）分类为1-2、多-2和多对多三种模式。
+  - Secrets Uncovering：根据设置的策略将上一步得到的模式分类为具体的隐藏行为，并对输入的apk生成分析报告。
+* 实验部分使用了来自Google Play、百度市场和三星电子预装软件的共150,000安卓app进行测试，对得到的各类隐藏行为抽样的一部分app进行具体的行为目的分析，并对总的数据集抽样了70个app手工验证后得到INPUTSCOPE的AUC为87.14%
+
+## 2020-12-27
+### Malicious Attacks against Deep Reinforcement Learning Interpretations
+#### Mengdi Huai, Jianhui Sun, Renqin Cai, Liuyi Yao, Aidong Zhang. In KDD 2020
+
+* 论文提出了对于深度强化学习（DRL）可解释性方法的两种模型
+* Adversarial Attack
+  - 测试阶段篡改输入state，使DRL输出和原先不一样的action，解释性方法不突出篡改部分。
+  - 先求出对单个state篡改的值δ，再计算修改哪些states（Q值方差较小的state）。
+  - 尽可能不影响最终的累积奖励值。
+* Model Poisoning Attack
+  - 训练阶段对模型参数进行攻击。
+  - 尽可能保证模型的性能不变，即保留原目标方程
+  - 尽可能欺骗解释性方法，即最小化原来解释性方法求出重要性最大的k的特征的重要性
+* 实验部分使用DQN和A3C两种经典的DRL模型针对三种游戏，分析了攻击模型的有效性和不易被解释性方法识别的效果
+* 论文的理论性较强，使用公式对模型和一些想法进行包装并简单证明，但实验部分使用的baseline较简单
+
+
+
+## 2021-1-5
+### Heterogeneous Graph Attention Network
+#### Xiao Wang, Houye Ji, Chuan Shi, Bai Wang, Peng Cui, P. Yu, Yanfang Ye. In WWW 2019
+
+* 论文提出了对于适用于异质图嵌入的学习模型HAN，是一个端到端的模型。
+* Type-specific transformation matrix: 将不同类型的节点的特征向量映射到同一特征维度空间中。
+* Hierarchical Attention Structure
+  - Node-level attention: 在一条meta-path下，学习不同的meta-path based neighbors对target node的不同重要性，对邻居节点进行聚合得到semantic-specific node embedding。
+  - Semantic-level attention：学习不同meta-path的重要性，fuse不同semantic-specific node embedding得到target node的final embedding，用于下游预测任务。
+* 实验选取了多种baseline，包括浅层图嵌入方法DeepWalk, ESim, metapath2vec, HERec(后三种适用于异构图), GCN, GAT, HAN和它的两个变体。
+  - 多分类实验
+  - 聚类实验
+* 选取了两个case来论证node-level attention和semantic-level attention能找出有用的node和meta-path。
+
+
+## 2021-1-12
+### A Security Analysis of the Facebook Ad Library
+#### Laura Edelson, Tobias Lauinger, and Damon McCoy. S&P, 2020.
+
+* 论文主要内容：提出了一套方法对Facebook的广告库进行了包含和公开方面的安全审计，对Facebook广告库的缺点提出了改进措施。
+* 方法框架主要分为五个部分：数据收集、伦理性考量、不可检索的广告和时间的一致性、字符串公开审计、未声明的协调行为。
+* 数据收集部分的数据来源为Facebook广告库报告和API搜索。
+* 不可检索的广告部分指出由于Facebook广告库API的漏洞、广告包含政策的更改具有追溯性、广告因广告商纠纷而被删除，有部分广告无法被检索到。
+* 字符串公开审计部分目的是告知用户谁为他们正在展示的广告付费，也允许第三方对政治广告进行审计。这部分从丢失的公共字符串、了解运行未公开广告的页面、消除歧义披露字符串、从公开字符串中检索信息这五个角度描述了字符串公开审计的工作。
+* 未声明的协调行为使用了simhash算法，将出现在至少两个页面上的内容相似的广告聚集在一起，并使用至少两种不同的disclosure，进一步将结果限制为重复行为，只考虑在至少三个独立实例中宣传相似内容的页面之间的协调。
+* 本文主要聚焦了独立第三方在Facebook部署的公开的政治广告透明度系统进行外部审计的过程，确认公开政治广告透明度系统的有效性和透明度，对Facebook提出了建议。
+
+
+## 2021-1-17
+### Privacy Risks of General-Purpose Language Models
+#### Xudong Pan, Mi Zhang, Shouling Ji, Min Yang. In Proc. of S&P 2020
+
+* 论文主要研究了通用语言模型，如Google的BERT，存在的隐私风险，提出了两种可行的攻击模型和四种防御方法。
+* 通用攻击步骤：
+  1. 构建一个外部语料库，使用公开算法P提取标签
+  2. 使用外部语料库的每个句子查询预训练的语言模型，获得输出的嵌入
+  3. 将外部语料库的嵌入和提取的标签相结合，训练一个攻击模型
+  4. 使用攻击模型从目标嵌入中推断出敏感信息
+* 模式重构攻击：假设攻击者知道明文的构成规则，目的是恢复明文中的特定片段。
+* 关键字推断攻击：目标是推断某个关键字是否被包含在嵌入的原文本中
+  - 白盒攻击：假设攻击者能获得一个与语言模型的训练集同分布的影子语料库。
+  - 黑盒攻击：假设攻击者只能获得嵌入这一个信息，从互联网上爬取外部语料库。
+* 防御方法：
+  1. 在嵌入的每个坐标上使用浮点舍入进行模糊处理
+  2. 使用拉普拉斯分布中的样本对嵌入进行坐标扰动
+  3. 隐私保护映射
+  4. 从通用语句嵌入空间中投影出编码关键字出现的不需要的子空间
+* 本文主要在8个普遍使用的预训练语言模型上实施了三种攻击手段，证实了这些模型存在隐私风险并提出了可能的防御手法。但是实验证明对于预训练语言模型的隐私保护会造成模型效果的不可避免的下降。
+
+
+## 2021-1-24
+### GPT-GNN: Generative Pre-Training of Graph Neural Networks
+#### Ziniu Hu, Yuxiao Dong, Kuansan Wang, Kai-Wei Chang, and Yizhou Sun. In KDD 2020
+
+* 论文主要内容：提出了类似NLP和CV中常用的Generative pre-training的在GNN中的版本
+* 设计了两个无监督（或者说自监督）的graph generation任务来训练预训练模型
+  * Attribute Generation：根据已知的边，生成一个节点的属性，例如论文的标题
+  *  Edge Generation：根据已知的边和节点的属性，生成节点被遮盖的边
+* 通过把节点分组的方法做到同时对两个任务进行训练，针对大规模的图优化负采样机制
+* 在两个大规模的数据集上进行了实验，Open Academic Graph (OAG)和Amazon recommendation data
+  * 证明了预训练+fine-tuning的方法对少标签的问题是非常有用的，其他方法（GAE，Graph SAGE和Graph Infomax）也都对性能有提升
+  * 本文提出的方法是预训练方法中最有效的，能提升性能9.1%
+  * GPT-GNN只用了20%的label就超过了没有预训练的模型所能达到的最高性能
+
+## 2021-1-31
+### NetTrans: Neural Cross-Network Transformation
+#### Si Zhang, Hanghang Tong, Yinglong Xia, Liang Xiong, and Jiejun Xu
+
+* 论文提出了一种交叉网络转换的神经网络模型，用来实现多网络的节点对齐和跨层依赖推理问题。
+* 模型的主要思想是通过Encoder-Decoder结构将源网络转化为目标网络，源网络和目标网络在粗分辨率上具有相同的隐特征。
+  * Encoder：粗化分辨率，通过self-attention获取重要性较高的supernode并使用Gumbel softmax提取其他node和supernode之间的关联。
+  * Decoder：还原为目标网络，根据Decoder上一层和Encoder的对应层获取本层的隐特征。
+  * loss function：由三部分组成，网络结构（邻接矩阵）和目标网络距离最小化、节点属性和目标网络节点属性距离最小化、已知的节点关联的隐特征尽可能相近。
+* 论文的实验部分测试了节点对齐和社交推荐两个任务，模型效果均比已有方法好，消融实验实验简单模型分别代替Encoder和Decoder。
+* 论文的公式化表述较复杂，推理严格，此外可参考论文中的作图。
+
+## 2021-2-14
+### Automatically Detecting Bystanders in Photos to Reduce Privacy Risks
+#### Rakibul Hasan, David Crandall, Mario Fritz, Apu Kapadia
+
+* 论文主要内容：提出了一种用于识别区分照片中主体和旁观者身份的模型，用以补充现有的关于保护旁观者隐私的策略框架。
+* Step 1：通过survey的形式获得数据集中识别的ground truth和人类推断的理由，并将理由和一些视觉的特征量化联系起来
+* Step 2：测量与人类推理相关的视觉特征的预测能力并选择一个不相关的子集作为后续模型的特征
+* Step 3：用不同的方法建立模型并以实验结果确定最终的模型
+  1. 逻辑回归模型。直接使用图像作为特征 or 使用特征：照片中的人数，每个人的大小和位置
+  2. 微调ResNet50。将最终层替换为具有sigmoid激活函数的全连接层。
+  3. 使用特征代理训练：1) 直接使用代理特征训练 2) 用代理特征训的回归模型输出的特征的预测值训练
+     - 使用ResNet50的倒数第二层作为人类相关特征的代理
+     - 使用OpenPose的输出的置信度作为人体姿势相关特征的代理
+     - 使用经过人脸检测模型 -> 面部表情识别模型得到的情绪的概率值作为情绪特征的代理
+* Step 4：将Step 3最终确定的模型与人类推理相比较，并实验在其它数据集上以证明其可推广性
+
+
+## 2021-1-24
+### The Pod People: Understanding Manipulation of Social Media Popularity via Reciprocity Abuse
+#### Janith Weerasinghe, Bailey Flanigan, Aviel Stein, Damon McCoy, and Rachel Greenstadt. In WWW 2020
+
+* 论文主要内容：研究了Instagram的pod group用户行为，并建立了机器学习模型进行分类预测
+* 数据收集：收集了432个pod group，和来自11万用户的180万相关推文
+* 数据分析：对收集到的数据进行了分析
+  * pod行为在过去几年显著增加
+  * pod行为可以有效提高其他non-pod推文得到的真实互动数，平均有5倍提升
+  * pod行为对OSN是有威胁的，因为这个方法可以在短时间内获得很大的影响力
+* 分类预测：尝试建立机器学习模型进行检测
+  * 因为没有全集的数据，把pod or non-pod的分类问题转变为了pod or average的问题
+  * 选择了基于互动数、评论的时间序列信息、评论内容三类特征
+  * 随机森林效果最好，得到了超过0.8的F1和超过0.9的AUC
+
+
+## 2021-2-28
+### Dual Sequential Prediction Models Linking Sequential Recommendation and Information Dissemination. 
+#### Qitian Wu, Yirui Gao, Xiaofeng Gao, Paul Weng, Guihai Chen. 2019 KDD
+
+* 现如今推荐系统存在两大类派别：一是序列推荐，以用户为中心通过输入一系列的item序列，预测候选item的点击概率；二是信息传播，以物品为中心通过输入一系列被影响的用户序列，推测候选用户被影响的概率。二者都存在一个不足，以用户（物品）为中心的模型忽视了物品（用户）的动态变化。
+* 文章提出了DEEMS模型，模型的流程主要是：
+  * 在以用户为中心的模型被训练的一轮中，一个用户u和一个项目i之间的观察交互被采样，该模型预测一个代表基于用户u的历史发生交互的概率的分数，即P(click | (u, i), Iu)。将相同的样本输入到以项目为中心的模型，该模型提供分数P(click | (u, i), Ui)。后一个预测分数被当作“标签”，用来计算两个分数之间的差异(称为“对冲损失”)，作为反馈来训练以用户为中心的模型。然后，在下一轮中，他们交换角色，重复类似的过程来训练以项目为中心的模型。利用该方案，对偶模型相互补偿，信息交换达到一致。
+* DEEMS模型有以下两大创新点：
+  * 1.使用了以用户为中心的模型和以商品为中心的模型，组成双序列预测模型。可以有效利用用户侧和物品侧两侧的信息。
+  * 2.文章引入对冲损失。避免了局部优化，同时帮助模型更好的区分未被识别的正样本和未被识别的负样本。
+  * 同时模型可以根据参数需求使用不同的序列预测单元，有很好的自主选择性。
+
+## 2021-3-7
+### HiTANet: Hierarchical Time-Aware Attention Networks for Risk Prediction on Electronic Health Records
+#### Junyu Luo, Muchao Ye, Cao Xiao, Fenglong Ma
+
+* 论文提出了一种分层时间感知的注意力模型（HiTANet）以根据历史电子健康记录数据进行疾病风险预测，文章根据电子健康数据的特点对传统的注意力机制进行了利用和改进，基于现实疾病数据集中的实验证明了模型的有效性。
+* HiTANet模型主要分为三部分：
+  * 局部级别的访问分析：将诊断信息和时间信息结合，使用Tranformer获得每次访问的隐特征和局部注意力权重，并获得综合隐特征；
+  * 全局级别的综合分析：使用综合隐特征作为query，时间信息作为key，获得每次访问的全局注意力权重；
+  * 动态注意力融合：根据综合隐特征对两种注意力权重进行结合。
+* 论文在对实验结果和baseline的对比进行分析时，对于每一点结论都给出了医学上对应的解释。
+* 论文为注意力权重进行了可解释性分析，去除注意力权重较大的访问并比较前后的结果，证明了注意力权重的大小可以表明该次访问的诊断记录与某种疾病之间的关联。
+* 论文的缺点是在介绍模型时很多地方都直接给出了对应的算法和公式，并没有说明这样做的理由或对其合理性进行解释。
