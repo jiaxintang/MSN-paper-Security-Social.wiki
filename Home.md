@@ -181,6 +181,20 @@
 * 论文的实验部分测试了节点对齐和社交推荐两个任务，模型效果均比已有方法好，消融实验实验简单模型分别代替Encoder和Decoder。
 * 论文的公式化表述较复杂，推理严格，此外可参考论文中的作图。
 
+
+
+## 2021-2-7
+### Modeling Users’ Behavior Sequences with Hierarchical Explainable Network for Cross-domain Fraud Detection
+#### Yongchun Zhu, Dongbo Xi, Bowen Song, Fuzhen Zhuang, Shuai Chen, Xi Gu and Qing He. WWW 2020.
+* 论文提出了一种分层可解释网络（HEN）基于用户的行为序列来进行欺诈检测，并进一步提出了一个通用框架利用迁移学习来实现跨站欺诈检测。该模型可以很好地利用行为序列内在的信息关联，并未最后预测的结果提供了可解释性。
+* HEN包含了以下两部分：
+  * Field-level extractor：提取每个行为事件各个field的特征生成了每个事件的表示向量。
+  * Behavior sequence extractor：利用注意力机制来学习同一条序列不同事件的重要性分数，并加权求和得到整条序列的表示向量。
+* 跨站欺诈检测的通用框架利用每个domain各自的序列特征，domain之间共享的特征来分别计算各个domain的注意力分数，并利用class-aware欧氏距离来对两个domain的特征进行对齐。
+* 最后的loss包含分类的loss（negative log-likelihood）和domain调整的loss（class-aware欧氏距离）。
+* 实验部分论文使用了来自四个城市的数据，并对比了4个baseline，评价指标定义了SPAUC，同时衡量了recall和auc。
+
+
 ## 2021-2-14
 ### Automatically Detecting Bystanders in Photos to Reduce Privacy Risks
 #### Rakibul Hasan, David Crandall, Mario Fritz, Apu Kapadia
@@ -238,6 +252,35 @@
 * 论文在对实验结果和baseline的对比进行分析时，对于每一点结论都给出了医学上对应的解释。
 * 论文为注意力权重进行了可解释性分析，去除注意力权重较大的访问并比较前后的结果，证明了注意力权重的大小可以表明该次访问的诊断记录与某种疾病之间的关联。
 * 论文的缺点是在介绍模型时很多地方都直接给出了对应的算法和公式，并没有说明这样做的理由或对其合理性进行解释。
+
+
+## 2021-3-13
+### Robust Spammer Detection by Nash Reinforcement Learning
+#### Yingtong Dou, Guixiang Ma, Philip S. Yu, Sihong Xie. KDD, 2020.
+
+* 基于电商平台水军评论泛滥，水军攻击策略多样且复杂的现状，论文提出了一种博弈模型，通过水军攻击（spammers attack）和水军检测（defender detectors）这两个过程的不断博弈，得到一个具有鲁棒性的水军检测策略。论文同时还提出了一种新型的检测指标——Practical Effect，作为博弈过程的衡量指标。然后在三个数据集上进行实验，证明了多种检测器组合的模型的有效性。
+* 模型运行主要步骤：
+  * 1.执行水军攻击策略，对商品添加水军评论。
+  * 2.移除检测器探测出来的水军评论。
+  * 3.计算剩余未检测出的水军评论的practical effect。
+  * 4.使用多臂老虎机计算水军攻击（spammers attack）的最佳权重（权重），使用随机梯度下降算法计算水军检测（defender detectors）的最佳策略（权重）。
+  * 5.重复1-4，直至攻击策略、防守策略达到稳定，此时可以得到具有鲁棒性的有效的检测器组合策略。
+* 论文提出了五种常见的水军攻击方法：IncBP(MRF-based), IncDS(Dense-graph-based), IncPR(Behavior-based), Random(randomly), Singleton(new accounts)。
+* 论文提出了五种检测器用于检测水军攻击：GANG(MRF-based), SpEagle(MRF-base), fBox(SVD-base), Fraudar(Dense-block-based), Prior(Behavior-based)。
+
+
+## 2021-3-20
+### Learning to Match Jobs with Resumes from Sparse Interaction Data using Multi-View Co-Teaching Network
+#### Shuqing Bian, Xu Chen, Wayne Xin Zhao, Kun Zhou, Yupeng Hou, Yang Song, Tao Zhang and Ji-Rong Wen. CIKM, 2020.
+
+* 论文提出了一种能实现岗位-简历自动匹配的多视图互学网络（Multi-View Co-Teaching Network），解决了现实中数据集稀疏和数据标签噪声大这两大问题。该网络利用岗位和简历的交互关系构建了关系图，学习图中潜在的联系来解决数据集稀疏的问题。通过co-teaching机制让两个子模型的表示互相学习来结果数据标签噪声大的问题。
+* 该网络主要由三部分组成：
+  * 基于文本的匹配模型：将岗位的招聘信息和简历看成文档，利用BERT对句进行编码，利用Transformer对句子编码生成文档的表示，然后计算两者的匹配度。
+  * 基于关系的匹配模型：根据关键词、类别、历史接收情构建岗位-简历的关系图，利用R-GCN学习两种节点的表示，然后计算两者的匹配度。
+  * co-teaching机制：让两个子模型共享学习到的向量，实现数据增强和表示增强。
+* 论文用BOSS直聘的数据集进行了实验，与8个baseline进行了对比。
+* 论文最后进行了案例分析，来证明co-teaching机制的有效性。
+
 
 ## 2021-4-5
 ### UPON: User Profile Transferring across Networks
