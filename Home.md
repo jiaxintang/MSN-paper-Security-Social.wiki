@@ -284,7 +284,7 @@
 
 ## 2021-3-27
 ### Event Detection on Microposts: a Comparison of Four Approaches
-####@ Akansha Bhardwaj, Albert Blarer, Philippe Cudr´e-Mauroux, Vincent Lenders, Boris Motik, Axel Tanner, and Alberto Tonon
+#### Akansha Bhardwaj, Albert Blarer, Philippe Cudr´e-Mauroux, Vincent Lenders, Boris Motik, Axel Tanner, and Alberto Tonon
 
 * 由于推特数据数量多，种类复杂，碎片化，并且未注册的用户也可以进行浏览。论文对基于推特的微博数据进行事件监测，并对比了四种方法。最后用精度和相对召回率进行评估。
 * 基线方法：PSQ，第二种查询扩展方法TQE，文章重新定义了Metzler et al的算法。
