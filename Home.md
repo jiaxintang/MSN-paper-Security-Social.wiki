@@ -296,8 +296,6 @@
 * 论文之后的工作：将关键字法和Arma Tweet方法相结合能提高召回率，且不降低精度。
 
 
-
-
 ## 2021-4-5
 ### UPON: User Profile Transferring across Networks
 #### Mengting Diao, Zhongbao Zhang, Sen Su, Shuai Gao, Huafeng Cao
@@ -308,4 +306,23 @@
   * 一种双领域加权对抗学习模型（DWAL）：生成器为GCN-CDAM，鉴别器为鉴别两个节点是否属于同一个社交网络，使得生成的嵌入符合源和目标两个社交网络的域。
 * 本篇论文的研究方法、模型设计、实验设计以及写作风格都较常规，但解决的问题较新颖，且引入了GAN。
 * 论文的模型设计中每一步都说明了具体意义，以及使用该模块的原因，但是一些细节解释不太清晰。
+
+
+## 2021-4-18
+### Sequential Recommendation with Self-Attentive Multi-Adversarial Network
+#### Ruiyang Ren, Zhaoyang Liu, Yaliang Li, Wayne Xin Zhao, Hui Wang. SIGIR, 2020.
+
+* 该论文针对顺序推荐提出了多因素生成对抗网络（MFGAN），MFGAN主要由两部分组成：基于transformer的生成器，多因素辨别器。
+* 生成器有三层部件组成：embedding层、self-attention层、预测层。
+  * embedding层：预先设置好所有item的嵌入矩阵，从这个矩阵中获取序列中item的embedding，然后加上位置矩阵，增强item的表征。
+  * self-attention层就是传统的多头自注意网络，同时还加上了point-wise-feed-forward非线性处理。
+  * 预测层使用的是softmax。
+* 辨别器由两部分组成：embedding层、self-attention层、预测层。
+  * embedding层：先离散化的可能值因素分成几个bin,然后为每个bin设置一个独特的嵌入向量,最后得出𝑪𝑗使用查找操作连接embedding。
+  * self-attention层：采用了一个相对较弱的结构，只有一个自我注意块，以避免鉴别器过于强大而不能向生成器发送适合的反馈的情况。
+  * 预测层使用MLP。
+* 实验结果证明了多因素的有效性，同时也展示了使用解耦多因素的方式可以更直观地看到每个因素对预测的影响。
+* 论文有一点不太好，没有在论文introduction中给出实际场景，读起来有点迷糊。
+
+
 
