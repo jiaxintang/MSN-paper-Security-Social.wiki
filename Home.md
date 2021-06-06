@@ -324,6 +324,13 @@
 * 实验结果证明了多因素的有效性，同时也展示了使用解耦多因素的方式可以更直观地看到每个因素对预测的影响。
 * 论文有一点不太好，没有在论文introduction中给出实际场景，读起来有点迷糊。
 
+## 2021-4-24
+### Understanding WeChat User Preferences and “Wow” Diffusion
+#### Fanjin Zhang, Jie Tang*, Fellow, IEEE, Xueyi Liu, Zhenyu Hou, Yuxiao Dong, Jing Zhang, Xiao Liu, Ruobing Xie, Kai Zhuang, Xu Zhang, Leyu Lin, and Philip S. Yu, Fellow, IEEE
+* 本文提出了一种统一模型DiffuseGNN来预测用户在微信热门故事功能中的Wow和Click行为
+* 并且对基于GNN的信息扩散模型进行了优化，提出基于GAT和点注意的GNN模型，考虑到了节点之间的交互
+* 论文还考虑了二阶特征交互，适应于微信本地化社交的场景，通过图形过滤器进行特征平滑
+* 本文的预测结果和另外的9种分类模型相比，效果显著。并且还将模型运用至微博数据，来测试模型的泛化能力
 
 ## 2021-5-1
 ### TGCN: Tag Graph Convolutional Network for Tag-Aware Recommendation
@@ -346,5 +353,18 @@
   * 跨粒度模式结合：使用门机制融合不同粒度的特征表示
   * 外部因素融合：将天气、气温、风速和假日特征与时空特征相连共同预测流量
 * 本文模型不复杂是已有模型的堆积，但写作用了很多比较华丽的辞藻说明其特点和优势，在描述模型时给模型的每个部分都取了与任务相关的名称并说明了选用该模块的优势。实验评价部分的baseline非常完整且有体系，可以参考。
+
+## 2021-06-06
+### Game-Theoretic Cross Social Media Analytic: How Yelp Ratings Affect Deal Selection on Groupon?
+#### Chih-Yu Wang , Member, IEEE, Yan Chen , Senior Member, IEEE, and K. J. Ray Liu, Fellow, IEEE
+
+* 开发了一个博弈论的社会学习框架，用来自 Yelp 的外部信息对 Groupon 中的理性交易选择行为进行建模。
+* 提出了一种基于中餐厅博弈的随机学习模型，以了解理性客户如何根据外部评论的知识选择交易以及对其他客户引起的外部性的关注。
+* 进行了为期一年的社交媒体实验，以追踪 Groupon 上交易之间的竞争以及对 Yelp 记录中相应评级的影响。
+* 基于学习模型和社交媒体数据集，我们在具有现实设置的交易网站上分析了提议的交易选择游戏。所提出的社会学习框架的性能通过模拟进行评估。
+* 与基线策略相比，文章所提出的框架显着提高了社会福利和客户效用。文章还得出了顾客会以理性的方式做出决策，而不是遵循基线的策略，
+* 但文章仍有提高决策准确性的空间，例如使用多个信息源GoogleMap或者Twitter上的评论。
+
+
 
 
