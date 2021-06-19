@@ -377,5 +377,20 @@
 * 多谣言源检测(MRSD)的输入是给定网络的多个不同感染状态，输出是真实的谣言源。根据MRSD的性质，可以认为它是多标签分类问题的一个方差，目的是给G中的每个节点分配一个二值标签(0,1)。
 * 模型GCNSI：首先由G生成拉普拉斯矩阵，然后由生成算法生成一组训练样本。然后，每个训练样本x流经多个GCN层和一个单一的稠密层。GCN层的激活函数为ReLU，致密层的激活函数为Sigmoid。最后，GCNSI的预测输出为y。
 
+## 2021-06-19
+### STP-UDGAT: Spatial-Temporal-Preference User DimensionalGraph Attention Network for Next POI Recommendation
+#### Nicholas Lim, Bryan Hooi, See-Kiong Ng, Xueou Wang, Yong Liang Goh, Renrong Weng, Jagannadan Varadarajan. CIKM, 2020
+
+* 文章提出了一种基于用户历史访问过的POI和LBSN中全局时空偏好信息的下一个POI推荐模型Spatial-Temporal-Preference User Dimensional Graph Attention  Network (STP-UDGAT)。
+  * 模型处理图的基本算法模块为Dimensional GAT。
+  * 模型构建了5种图：
+    * 用户历史访问的兴趣点全连接图（local view）
+    * 邻近兴趣点空间距离图 （global view）
+    * 兴趣点访问时间顺序图 （global view）
+    * 兴趣点相邻访问图 （global view）
+    * 用户相似性图 （global view）
+  * 实验在6个数据集上进行，包括交通工具轨迹数据集、恐怖袭击地点数据集、4个LBSN数据集，实验结果证明提出的模型在其中3个数据集上是最优的，其他3个数据集上模型的变体（只利用了一部分图）性能更好，作者对这种结果进行了解释。性能比较选用的baseline不全，不包括一些新的基于图的POI推荐算法。
+  
+
 
 
