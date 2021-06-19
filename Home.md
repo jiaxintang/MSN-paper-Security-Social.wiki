@@ -365,6 +365,17 @@
 * 与基线策略相比，文章所提出的框架显着提高了社会福利和客户效用。文章还得出了顾客会以理性的方式做出决策，而不是遵循基线的策略，
 * 但文章仍有提高决策准确性的空间，例如使用多个信息源GoogleMap或者Twitter上的评论。
 
+## 2021-06-13
+### Multiple Rumor Source Detection with Graph Convolutional Networks
+#### Ming Dong, Bolong Zheng, Nguyen Quoc Viet Hung, Han Su, Guohui Li. CIKM, 2020
+
+* 文章基于感染状态的分析，对谣言来源进行识别，提出了Graph Convolutional Networks based Source Identification (GCNSI)模型。
+* 该模型有两大亮点：
+  * 提出了一种输入生成算法来产生训练样本。
+  * 基于两个假设：源显著性和谣言中心性，采用GCN层来捕获特征，修改了传统GCN层的输入和损失函数。
+* 文章提出了两类传播模型：感染模型（SI、SIS、SIR）、影响模型（LT、IC)。
+* 多谣言源检测(MRSD)的输入是给定网络的多个不同感染状态，输出是真实的谣言源。根据MRSD的性质，可以认为它是多标签分类问题的一个方差，目的是给G中的每个节点分配一个二值标签(0,1)。
+* 模型GCNSI：首先由G生成拉普拉斯矩阵，然后由生成算法生成一组训练样本。然后，每个训练样本x流经多个GCN层和一个单一的稠密层。GCN层的激活函数为ReLU，致密层的激活函数为Sigmoid。最后，GCNSI的预测输出为y。
 
 
 
