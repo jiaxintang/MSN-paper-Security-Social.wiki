@@ -449,3 +449,22 @@ CIKM'19.
 * GCE-GNN通过注意机制将学习到的商品表征在两个层次上进行聚合。作者还提出了一个位置感知的注意，在商品嵌入中加入了反向位置信息，这表明了基于会话的推荐的优越性。
 
 
+## 2021-10-04
+### Dynamic Heterogeneous Graph Neural Network for Real-time Event Prediction.
+### Wenjuan Luo, Han Zhang, Xiaodi Yang, Lin Bo, Xiaoqing Yang, Zang Li, Xiaohu Qie, Jieping Ye. KDD, 2020.
+
+* 提出一个工作流，为每个需要预测的实时事件构建一个以事件为中心的异构图。
+* 提出一种基于注意的GNN模型，为每个事件嵌入动态生成的图。
+* 实验表明，递归神经网络可以进一步捕捉到事件之间更多的时间依赖性。
+* 通过将该框架应用于滴滴平台上的两个实际应用，表明该框架可广泛应用于各种实时事件预测问题。
+* 本文通过构造动态异构图，提出了一种新的实时事件嵌入框架。框架以归纳的方式学习新事件的嵌入，它从由不同类型的事件组成的具有综合关系的异构图中聚合邻居信息。通过在不同级别上精心设计的GATs，捕获事件之间的语义和结构信息。
+
+
+## 2021-10-18
+### Fraud Transactions Detection via Behavior Tree with Local Intention Calibration.
+### Can Liu, Qiwei Zhong, Xiang Ao, Li Sun, Wangli Lin, Jinghua Feng, Qing He, Jiayu Tang. KDD, 2020.
+
+* 这是欺诈交易检测任务中的第一个尝试，使用树拓扑重新组织用户顺序行为，以更好地建模用户意图。作者提出根据网页层次结构所限制的跳转关系来完成重组。
+* 作者提出一种新的基于树的神经模型LIC Tree-LSTM来解决问题。模型配备了跨分支的注意机制，以捕获不同用户意图的重要性。同时，作者设计了一种校正方法，通过弱化无关行为来进一步平衡局部意图和全局意图。
+* 在阿里巴巴平台的真实数据集上的实验证明了LIC Tree-LSTM在线下和在线评估中的有效性。此外，该模型具有良好的可解释性。
+
